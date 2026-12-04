@@ -17,8 +17,8 @@ description: >-
   integration is created and validated.
 metadata:
   author: confluent
-  version: "1.0.0"
-  last_updated: "2026-11-05"
+  version: "1.0.1"
+  last_updated: "2026-12-04"
 compatibility: >-
   Requires the Confluent CLI (`confluent`) logged in to Confluent Cloud, and a
   Confluent Cloud user with the OrganizationAdmin or EnvironmentAdmin role.
@@ -357,6 +357,6 @@ Before telling the user setup is complete, confirm:
 - `references/azure.md` — Entra ID multi-tenant app + service principal + tenant trust, `az` CLI, troubleshooting, Azure docs.
 - `references/gcp.md` — service account impersonation + Token Creator, `gcloud`, troubleshooting, GCP docs.
 - `references/common.md` — roles/prerequisites, quota, list/describe/delete, update=recreate, connector hand-off.
-- Provider Integrations overview: https://docs.confluent.io/cloud/current/connectors/provider-integration/index.html
-- Provider Integration CLI reference: https://docs.confluent.io/confluent-cli/current/command-reference/provider-integration/index.html
-- Provider Integration API reference: https://docs.confluent.io/cloud/current/ccloud/integrations-pim-v-1/
+- Provider Integrations overview: https://docs.confluent.io/cloud/current/connectors/provider-integration.md
+- Provider Integration CLI reference: https://docs.confluent.io/confluent-cli/current/command-reference/provider-integration/index.md
+- Provider Integration API reference: https://docs.confluent.io/cloud/current/integrations-pim-v-1.md

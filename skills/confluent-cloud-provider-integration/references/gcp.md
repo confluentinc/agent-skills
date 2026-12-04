@@ -186,4 +186,4 @@ Check **Google Cloud Audit Logs** for impersonation failures.
 - Creating custom roles: https://cloud.google.com/iam/docs/creating-custom-roles
 - Service account impersonation: https://cloud.google.com/iam/docs/impersonating-service-accounts
 - Google Cloud Audit Logs: https://cloud.google.com/logging/docs/audit
-- Confluent: Create a Google Cloud provider integration: https://docs.confluent.io/cloud/current/connectors/provider-integration/cloud-console/gcp.html
+- Confluent: Create a Google Cloud provider integration: https://docs.confluent.io/cloud/current/integrations/provider-integrations/create-provider-integration-gc.md

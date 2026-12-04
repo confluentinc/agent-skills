@@ -109,6 +109,6 @@ create the connector as part of this skill.
 
 ## Reference
 
-- Manage provider integrations: https://docs.confluent.io/cloud/current/connectors/provider-integration/cloud-console/manage.html
-- CLI reference: https://docs.confluent.io/confluent-cli/current/command-reference/provider-integration/index.html
-- API reference: https://docs.confluent.io/cloud/current/ccloud/integrations-pim-v-1/
+- Manage provider integrations: https://docs.confluent.io/cloud/current/integrations/provider-integrations/manage-provider-integration.md
+- CLI reference: https://docs.confluent.io/confluent-cli/current/command-reference/provider-integration/index.md
+- API reference: https://docs.confluent.io/cloud/current/integrations-pim-v-1.md

@@ -151,4 +151,4 @@ principal to see the exact denial.
 - Assign Azure roles (RBAC) in the portal: https://learn.microsoft.com/azure/role-based-access-control/role-assignments-portal
 - Azure built-in roles: https://learn.microsoft.com/azure/role-based-access-control/built-in-roles
 - Entra sign-in & audit logs: https://learn.microsoft.com/entra/identity/monitoring-health/concept-sign-ins
-- Confluent: Create an Azure provider integration: https://docs.confluent.io/cloud/current/connectors/provider-integration/cloud-console/azure.html
+- Confluent: Create an Azure provider integration: https://docs.confluent.io/cloud/current/integrations/provider-integrations/create-provider-integration-azure.md
