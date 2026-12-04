@@ -319,6 +319,6 @@ Check **AWS CloudTrail** for `AssumeRole` failure events to see the exact reason
 - Creating IAM policies: https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_create.html
 - Roles with custom trust policies: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_create_for-custom.html
 - IAM policy simulator: https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_testing-policies.html
-- Confluent: Create an AWS provider integration: https://docs.confluent.io/cloud/current/connectors/provider-integration/cloud-console/aws.html
-- Confluent: Tableflow → AWS Glue Data Catalog integration: https://docs.confluent.io/cloud/current/topics/tableflow/how-to/integrate-catalogs/integrate-aws-glue-catalog.html
+- Confluent: Create an AWS provider integration: https://docs.confluent.io/cloud/current/integrations/provider-integrations/create-provider-integration-aws.md
+- Confluent: Tableflow → AWS Glue Data Catalog integration: https://docs.confluent.io/cloud/current/topics/tableflow/how-to-guides/catalog-integration/integrate-with-aws-glue-catalog.md
 - AWS Glue resource ARNs & actions: https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsglue.html
