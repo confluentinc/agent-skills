@@ -19,10 +19,10 @@ No config file. All flags via CLI; LLM-scoring features pick up `ANTHROPIC_API_K
 `scripts/run_skill_validator.sh <skill-path>`:
 
 1. `--probe` flag → exit 0 if binary on PATH, exit 1 otherwise. SKILL.md preflight uses this.
-2. No flag → run `skill-validator check -o json --allow-dirs=evals <skill-path>`, print JSON to stdout.
+2. No flag → run `skill-validator check -o json <skill-path>`, print JSON to stdout.
 3. Binary missing → print an install hint on stderr, exit 0 (do not block the review). The agent should report "skill-validator not installed" as a Warning in the final report and fall back to native checks listed in `references/spec-conformance.md`.
 
-`--allow-dirs=evals` is required because this repo uses `evals/` (a Confluent convention not in the spec). Without it, the validator emits orphan-directory warnings for every skill in the repo.
+The validator emits an `unknown directory: evals/` warning for every skill, because `evals/` is a Confluent convention not in the spec. Drop that warning; it is not a finding. (`skill-validator` v1.3.0 has no flag to allow extra directories.)
 
 ## JSON output shape
 
@@ -81,7 +81,7 @@ If the path is a directory of skills (no `SKILL.md` at the root, e.g. running ag
 |---|---|
 | `--strict` | Treat warnings as errors. Don't use by default — Phase A separates Blocking vs Warning itself. |
 | `--per-file` | Per-reference-file token breakdown. Useful when a reference is suspected of bloat. |
-| `--skip-orphans` | Skip orphan-file warnings. The wrapper uses `--allow-dirs=evals` instead, which is more precise. |
+| `--skip-orphans` | Skip orphan-file warnings (unreferenced files in `scripts/`, `references/`, `assets/`). It does not suppress the `evals/` directory warning. |
 | `--full-content` | For `score evaluate` — sends entire file to the LLM scorer instead of truncating. |
 | `-o markdown` | Pretty output. Don't use in the wrapper (the agent needs JSON to parse). |
 

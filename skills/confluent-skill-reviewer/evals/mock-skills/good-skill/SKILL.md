@@ -1,6 +1,10 @@
 ---
 name: good-skill
-description: Generate a Confluent Cloud topic creation script with idempotency checks. Use when the user asks to create a topic, provision topics, or write a `create-topics.sh` for Confluent Cloud. Do NOT trigger for self-managed Apache Kafka, schema registration, Terraform generation, or Kafka Streams topology authoring.
+description: Generate a Confluent Cloud topic creation script with idempotency checks. Use when the user asks to create a topic, provision topics, or write a `create-topics.sh` for Confluent Cloud. Do NOT trigger for self-managed Apache Kafka, schema registration, Terraform generation, Kafka Streams topology authoring, or retention and compaction tuning.
+metadata:
+  author: confluent
+  version: "1.0.0"
+  last_updated: "2026-12-04"
 ---
 
 # good-skill — Confluent Cloud topic provisioning

@@ -86,6 +86,8 @@ pip.conf
 # Java/Maven/Gradle
 gradle.properties
 settings.xml
+.gradle/
+build/
 # .NET
 *.pubxml
 *.publishsettings
