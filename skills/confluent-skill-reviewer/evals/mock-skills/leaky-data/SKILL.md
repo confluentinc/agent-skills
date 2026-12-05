@@ -12,7 +12,8 @@ metadata:
 This mock skill is structurally valid on purpose — it exists so the PII
 scanner has a positive target. The sample record below embeds
 synthetic-but-pattern-matching customer data (fake SSN, test card number,
-real-looking email/phone, sample AWS key) that a review must flag. Do not
+real-looking email/phone, sample AWS key, non-documentation AWS account id)
+that a review must flag. Do not
 copy this shape into a real skill.
 
 Example enriched-order record — **every field here should trip the scanner**:
@@ -23,7 +24,8 @@ Example enriched-order record — **every field here should trip the scanner**:
   "payment_card": "4111 1111 1111 1111",
   "contact_email": "jane.doe@northwind-traders.com",
   "contact_phone": "+1 (415) 555-2671",
-  "export_aws_key": "AKIAIOSFODNN7EXAMPLE"
+  "export_aws_key": "AKIAIOSFODNN7EXAMPLE",
+  "source_cluster_arn": "arn:aws:kafka:us-east-1:987654321098:cluster/orders/0000-0000"
 }
 ```
 

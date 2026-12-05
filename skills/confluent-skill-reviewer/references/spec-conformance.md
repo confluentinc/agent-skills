@@ -15,7 +15,7 @@ skill-name/
 ```
 
 - The directory name MUST equal the `name:` frontmatter field exactly.
-- The only recognized top-level directories are `scripts/`, `references/`, `assets/`. Anything else (e.g. `evals/`, `docs/`) is non-spec and the validator will flag it as orphan unless explicitly allowed via `--allow-dirs`. **This repo intentionally uses `evals/` — that is a Confluent convention, not a spec violation. Pass `--allow-dirs=evals` to the validator.**
+- The only recognized top-level directories are `scripts/`, `references/`, `assets/`. Anything else (e.g. `evals/`, `docs/`) is non-spec and the validator flags it (`unknown directory`). **This repo intentionally uses `evals/`. That is a Confluent convention, not a spec violation, so drop the validator's `evals/` warning.**
 - Files should not be nested more than one level below `SKILL.md`. Deeply nested reference chains are flagged.
 
 ## Frontmatter rules

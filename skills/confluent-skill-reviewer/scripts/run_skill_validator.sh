@@ -35,8 +35,7 @@ if ! command -v skill-validator >/dev/null 2>&1; then
   exit 0
 fi
 
-# --allow-dirs=evals is required because this repo intentionally uses evals/.
 # JSON output so the agent can parse results[] directly.
-skill-validator check -o json --allow-dirs=evals "$SKILL_PATH"
+skill-validator check -o json "$SKILL_PATH"
 # Deliberately ignore the validator's exit code — Phase A maps levels itself.
 exit 0
