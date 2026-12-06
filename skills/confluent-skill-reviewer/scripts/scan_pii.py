@@ -77,8 +77,8 @@ SAFE_AWS_ACCOUNT_IDS = {
 
 SSN_RE = re.compile(r"(?<!\d)\d{3}-\d{2}-\d{4}(?!\d)")
 AWS_KEY_RE = re.compile(r"\b(?:AKIA|ASIA)[0-9A-Z]{16}\b")
-# arn:<partition>:<service>:<region>:<account-id>:<resource>
-AWS_ARN_ACCOUNT_RE = re.compile(r"\barn:aws[a-z-]*:[a-z0-9-]+:[a-z0-9-]*:(\d{12}):")
+# arn:<partition>:<service>:<region>:<account-id>:<resource>; region may be an IAM wildcard.
+AWS_ARN_ACCOUNT_RE = re.compile(r"\barn:aws[a-z-]*:[a-z0-9-]+:[a-z0-9*?-]*:(\d{12}):")
 PRIVATE_KEY_RE = re.compile(r"-----BEGIN (?:[A-Z0-9 ]+ )?PRIVATE KEY-----")
 EMAIL_RE = re.compile(r"[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}")
 # 10-digit phone with separators, optional +1/1 country code and area parens.
