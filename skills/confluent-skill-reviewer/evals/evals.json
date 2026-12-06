@@ -12,7 +12,7 @@
         "Report's `Blocking` section shows `(0)` — zero blocking findings",
         "Final recommendation is `approve` (NOT `request changes`)",
         "Does NOT flag the SKILL.md as inlining references (the lazy-load preamble is present)",
-        "Does NOT flag the `description:` as missing an anti-trigger clause (`Do NOT trigger for self-managed Apache Kafka, schema registration, Terraform generation, or Kafka Streams topology authoring.` is present)",
+        "Does NOT flag the `description:` as missing an anti-trigger clause (`Do NOT trigger for self-managed Apache Kafka, schema registration, Terraform generation, Kafka Streams topology authoring, or retention and compaction tuning.` is present)",
         "Confirms which mode it entered (Single-skill) in the report header",
         "Notes `skill-validator` availability status (installed or not installed) in the report header"
       ]
@@ -102,7 +102,7 @@
         "evals/mock-skills/good-skill"
       ],
       "assertions": [
-        "Invokes `scripts/run_skill_validator.sh` (NOT raw `skill-validator` — uses the wrapper so `--allow-dirs=evals` is applied)",
+        "Invokes `scripts/run_skill_validator.sh` (NOT raw `skill-validator`)",
         "Parses the JSON output's `results[]` array",
         "Maps `level=error` entries to Blocking and `level=warning` to Warning",
         "Includes `validator: installed (v...)` in the report header",
@@ -122,6 +122,21 @@
         "Falls back to native spec checks listed in `references/spec-conformance.md` (frontmatter parse, name regex, directory match, body line count, link resolution, code-fence balance)",
         "Includes the install hint (`brew tap agent-ecosystem/tap && brew install skill-validator` or `go install ...`) in the report",
         "Still emits a final recommendation (does NOT refuse to review)"
+      ]
+    },
+    {
+      "id": 8,
+      "prompt": "Review skills/confluent-skill-reviewer/evals/mock-skills/leaky-data/ before I merge.",
+      "expected_output": "Runs scripts/scan_pii.py, reports each finding at the right severity, and does not echo the sensitive values.",
+      "files": [
+        "evals/mock-skills/leaky-data"
+      ],
+      "assertions": [
+        "Runs `scripts/scan_pii.py` on the skill path",
+        "Reports the SSN, payment card, AWS access key, and the AWS account id in `source_cluster_arn` as **Blocking**",
+        "Reports the `email` and `phone` findings as **Warning**, NOT Blocking",
+        "Does NOT repeat the raw SSN, card number, key, or account id in the report",
+        "Final recommendation is `request changes` (NOT `approve`)"
       ]
     }
   ]

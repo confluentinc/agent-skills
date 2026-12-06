@@ -1,6 +1,6 @@
 {
   "name": "confluent-agent-skills",
-  "description": "Skills for streaming application developers, covering Kafka and Flink client libraries and Schema Registry",
+  "description": "Skills for building, migrating, and tuning Kafka and Flink streaming applications on Confluent",
   "owner": {
     "name": "Confluent"
   },
@@ -8,7 +8,7 @@
     {
       "name": "streaming-skills-plugin",
       "source": "./",
-      "description": "Skills for streaming application developers, covering Kafka and Flink client libraries and Schema Registry"
+      "description": "Skills for building, migrating, and tuning Kafka and Flink streaming applications on Confluent"
     }
   ]
 }

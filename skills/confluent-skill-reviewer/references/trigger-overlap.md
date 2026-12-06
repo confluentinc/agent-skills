@@ -18,6 +18,7 @@ The fix is not to dilute the descriptions. It's to make each description *explic
    - 2 keywords overlap, no mutual anti-trigger → **Warning** (review the wording).
    - 1 keyword overlap → **Nit** (probably coincidence).
    - Any count with mutual anti-triggers naming each other's domain → **pass**.
+   - Only one side anti-triggers the other → the finding belongs to the side that does not; the other side gets a **Nit**.
 
 Domain-broad words (`confluent`, `kafka`, `cluster`, `topic`, `schema`, `cloud`, `platform`, `java`, `python`, `json`, `avro`, `protobuf`, `stream(s)`, `producer`, `consumer`, etc.) are filtered out before counting — every skill in this repo touches them, so they would dominate the signal.
 

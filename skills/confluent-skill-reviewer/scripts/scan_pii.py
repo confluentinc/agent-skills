@@ -10,12 +10,14 @@ the repo.
 
 Detectors (severity):
   - blocking: US SSN, Luhn-valid payment card number, AWS access key id,
-              private key header block
+              private key header block, AWS account id inside an ARN
   - warning:  email address on a non-example domain, phone number
 
 Emails on documentation/example domains (`example.com`, `*.example`,
 `*.invalid`, `*.test`, `localhost`) and obvious placeholders (`your-...`,
-`changeme`, ...) are treated as synthetic and NOT flagged.
+`changeme`, ...) are treated as synthetic and NOT flagged. ARNs that use an
+AWS documentation account id (`123456789012`, `111122223333`, ...) are also
+NOT flagged.
 
 Findings are emitted as JSON so the reviewer can map them into its report.
 
@@ -68,8 +70,15 @@ EMAIL_PLACEHOLDER_TOKENS = (
     "domain.com", "email.com", "user@host",
 )
 
+# Account ids used in AWS documentation, plus all-zero.
+SAFE_AWS_ACCOUNT_IDS = {
+    "123456789012", "111122223333", "444455556666", "777788889999", "000000000000",
+}
+
 SSN_RE = re.compile(r"(?<!\d)\d{3}-\d{2}-\d{4}(?!\d)")
 AWS_KEY_RE = re.compile(r"\b(?:AKIA|ASIA)[0-9A-Z]{16}\b")
+# arn:<partition>:<service>:<region>:<account-id>:<resource>; region may be an IAM wildcard.
+AWS_ARN_ACCOUNT_RE = re.compile(r"\barn:aws[a-z-]*:[a-z0-9-]+:[a-z0-9*?-]*:(\d{12}):")
 PRIVATE_KEY_RE = re.compile(r"-----BEGIN (?:[A-Z0-9 ]+ )?PRIVATE KEY-----")
 EMAIL_RE = re.compile(r"[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}")
 # 10-digit phone with separators, optional +1/1 country code and area parens.
@@ -132,6 +141,13 @@ def scan_line(rel: str, lineno: int, line: str) -> list[dict]:
             "blocking", rel, lineno, "aws-access-key", _redact(m.group()),
             "Looks like an AWS access key id. Remove it and rotate the key if it was ever real.",
         ))
+
+    for m in AWS_ARN_ACCOUNT_RE.finditer(line):
+        if m.group(1) not in SAFE_AWS_ACCOUNT_IDS:
+            findings.append(_finding(
+                "blocking", rel, lineno, "aws-account-id", _redact(m.group(1)),
+                "ARN contains a real-looking AWS account id. Use the documentation id 123456789012 in fixtures/prompts.",
+            ))
 
     if PRIVATE_KEY_RE.search(line):
         findings.append(_finding(
