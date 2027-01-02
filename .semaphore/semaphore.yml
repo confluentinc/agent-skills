@@ -14,7 +14,7 @@ agent:
 
 auto_cancel:
   running:
-    when: "branch != 'main'"
+    when: "branch != 'master' and branch != 'main' and branch !~ '^v\\d+\\.\\d+\\.x$' and branch !~ '^gh-readonly-queue\\/.*$'"
 
 execution_time_limit:
   hours: 1
